@@ -1,0 +1,13 @@
+<header class="header">
+  <div class="container nav">
+    <a class="logo" routerLink="/" aria-label="AEVUM home">AEVUM<span>H O R O L O G Y</span></a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/collection" routerLinkActive="active">Collection</a>
+      <a routerLink="/atelier" routerLinkActive="active">Atelier</a>
+    </nav>
+    <a class="saved" routerLink="/favorites" routerLinkActive="active" aria-label="Saved timepieces">♡ <span>Favorites</span> @if(wishlist.items().length){<small>{{wishlist.items().length}}</small>}</a>
+  </div>
+</header>
+<main><router-outlet/></main>
+<footer class="footer"><div class="container footer-inner"><div><a routerLink="/" class="logo">AEVUM<span>H O R O L O G Y</span></a><p>Mechanical timepieces. Modern character.</p></div><nav aria-label="Footer navigation"><a routerLink="/collection">Collection</a><a routerLink="/atelier">Atelier</a><a routerLink="/favorites">Favorites</a></nav><p>AEVUM · Angular concept project</p></div></footer>
