@@ -12,7 +12,7 @@ import {WatchService} from '../core/watch.service';
 import {WishlistService} from '../core/wishlist.service';
 import {WatchFaceComponent} from '../shared/watch-face';
 @Component({selector:'app-details',imports:[WatchImageComponent,RouterLink,AsyncPipe,CurrencyPipe,WatchFaceComponent,ReactiveFormsModule],template:`
-<section class="container page"><a class="text-link" routerLink="/collection">← All timepieces</a>
+<section class="container page"><a class="text-link" routerLink="/collection">All timepieces</a>
 @if(loading()){<p>Loading timepiece…</p>}
 @if(watchError()){<p class="error" role="alert">{{watchError()}}</p>}
 @if(watch$|async;as watch){
@@ -25,9 +25,9 @@ import {WatchFaceComponent} from '../shared/watch-face';
 }
 @for(dial of dials;track dial.hex){<button [style.background]="dial.hex" [class.selected]="(selectedDial()||watch.dial)===dial.hex" [attr.aria-label]="dial.name" [attr.aria-pressed]="(selectedDial()||watch.dial)===dial.hex" (click)="selectedDial.set(dial.hex);showPreview.set(true)"></button>}</div>
 <button class="button dark-button" (click)="wishlist.toggle(watch.id)">{{wishlist.has(watch.id)?'Remove from favorites':'Save to favorites'}} <span>{{wishlist.has(watch.id)?'♥':'♡'}}</span></button>
-<a class="button outline-neutral compare-link" routerLink="/compare" [queryParams]="{first:watch.id}">Compare this watch ↗</a>
+<a class="button outline-neutral compare-link" routerLink="/compare" [queryParams]="{first:watch.id}">Compare this watch</a>
 <div class="reservation-form"><h3>Reserve this timepiece</h3><p>Request a reservation. No payment is required.</p>
-@if(auth.user()){<form [formGroup]="form" (ngSubmit)="reserve(watch)"><label>Request note (optional)<textarea formControlName="note" rows="3" placeholder="Tell us about your preference or appointment."></textarea></label>@if(form.controls.note.touched&&form.controls.note.invalid){<p class="error">Maximum 500 characters.</p>}<button class="button gold-button" type="submit" [disabled]="busy()">{{busy()?'Submitting…':'Request reservation'}} ↗</button></form>}@else{<a class="button gold-button" routerLink="/login" [queryParams]="{returnUrl:'/collection/'+watch.id}">Sign in to reserve ↗</a>}
+@if(auth.user()){<form [formGroup]="form" (ngSubmit)="reserve(watch)"><label>Request note (optional)<textarea formControlName="note" rows="3" placeholder="Tell us about your preference or appointment."></textarea></label>@if(form.controls.note.touched&&form.controls.note.invalid){<p class="error">Maximum 500 characters.</p>}<button class="button gold-button" type="submit" [disabled]="busy()">{{busy()?'Submitting…':'Request reservation'}}</button></form>}@else{<a class="button gold-button" routerLink="/login" [queryParams]="{returnUrl:'/collection/'+watch.id}">Sign in to reserve</a>}
 @if(reservationError()){<p class="error" role="alert">{{reservationError()}}</p>}@if(reservationSuccess()){<p class="success" role="status">Reservation requested. <a class="text-link" routerLink="/account">View status</a></p>}</div>
 <dl><div><dt>Movement</dt><dd>{{watch.movement}}</dd></div><div><dt>Case material</dt><dd>{{watch.caseMaterial}}</dd></div><div><dt>Diameter</dt><dd>{{watch.diameter}} mm</dd></div><div><dt>Power reserve</dt><dd>{{watch.reserve}} hrs</dd></div><div><dt>Water resistance</dt><dd>{{watch.water}} m</dd></div></dl></div></div>
 }@else if(!loading()&&!watchError()){<h1>Timepiece not found.</h1><a routerLink="/collection">Return to collection</a>}</section>`,styles:[`

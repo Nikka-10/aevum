@@ -112,23 +112,6 @@ p {
   margin: 0 0 32px;
 }
 
-i {
-  width: 9px;
-  height: 9px;
-  border-top: 1px solid;
-  border-right: 1px solid;
-  position: relative;
-  &::before {
-    content: '';
-    position: absolute;
-    right: 0;
-    width: 12px;
-    border-top: 1px solid;
-    transform-origin: right;
-    transform: rotate(-45deg);
-  }
-}
-
 aside {
   width: 16%;
 }

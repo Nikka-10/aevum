@@ -9,7 +9,7 @@ import { Reservation,ReservationService,ReservationStatus } from '../core/reserv
 import { apiError } from '../core/api-error';
 @Component({selector:'app-admin',imports:[WatchImageComponent,CurrencyPipe,DatePipe,TitleCasePipe,ReactiveFormsModule,RouterLink],template:`
 <section class="container page">
-<div class="section-heading"><div><span class="eyebrow">Administration</span><h1>Manage <em>AEVUM.</em></h1></div><a routerLink="/collection" class="text-link">View storefront ↗</a></div>
+<div class="section-heading"><div><span class="eyebrow">Administration</span><h1>Manage <em>AEVUM.</em></h1></div><a routerLink="/collection" class="text-link">View storefront</a></div>
 <div class="admin-tabs"><button class="button" [class.dark-button]="tab()==='watches'" [class.outline-neutral]="tab()!=='watches'" (click)="tab.set('watches')">Timepieces ({{watches().length}})</button><button class="button" [class.dark-button]="tab()==='reservations'" [class.outline-neutral]="tab()!=='reservations'" (click)="tab.set('reservations')">Reservations ({{reservations().length}})</button></div>
 @if(error()){<p role="alert" class="error">{{error()}}</p>}@if(message()){<p role="status" class="success">{{message()}}</p>}
 @if(tab()==='watches'){
@@ -22,7 +22,7 @@ import { apiError } from '../core/api-error';
  <div class="form-grid colors"><label>Dial<input type="color" formControlName="dial"></label><label>Case<input type="color" formControlName="metal"></label><label>Strap<input type="color" formControlName="strap"></label></div>
  <label>Product image<select formControlName="photoPosition"><option value="custom">Use dial, case and strap colors</option><option value="left">Ivory watch</option><option value="center">Blue watch</option><option value="right">Black watch</option></select></label>
  @if(form.touched&&form.invalid){<p class="error">Complete each required field with valid values.</p>}
- <button class="button dark-button" [disabled]="busy()" type="submit">{{editing()?'Save changes':'Add watch'}} ↗</button>
+ <button class="button dark-button" [disabled]="busy()" type="submit">{{editing()?'Save changes':'Add watch'}}</button>
  @if(editing()){<button class="button outline-neutral" type="button" (click)="reset()">Cancel editing</button>}
  </form></div></div>
 }@else{
