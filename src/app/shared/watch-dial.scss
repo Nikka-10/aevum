@@ -21,7 +21,7 @@
 .finish {
   background:
     radial-gradient(closest-side, transparent 64%, #0006 90%, #000b),
-    repeating-conic-gradient(#fff0 0deg, #ffffff10 .18deg, #0002 .31deg, #fff0 .5deg),
+    repeating-conic-gradient(#fff0 0deg, #ffffff0b .31deg, #0001 .58deg, #fff0 .94deg),
     conic-gradient(from 12deg, #0006, #adc8b52e 18%, #0005 36%, #d0dabe38 48%, #0007 56%, #fff1 65%, #0006 73%, #acc6bd55 86%, #0006);
 }
 
@@ -155,7 +155,7 @@ small {
 .crystal::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(118deg, transparent 28%, #fff1 47%, #fff3 50%, #fff1 51%, transparent 68%);
-  transform: translateX(var(--reflection, -55%));
+  inset: 0 -50%;
+  background: linear-gradient(118deg, transparent 36%, #ffffff09 45%, #fff2 50%, #fff1 51%, transparent 64%);
+  transform: translateX(var(--reflection, -29%));
 }

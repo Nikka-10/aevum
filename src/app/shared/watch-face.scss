@@ -1,0 +1,99 @@
+:host {
+  display: block;
+  width: 100%;
+  aspect-ratio: .73;
+  container-type: inline-size;
+}
+
+.watch {
+  height: 100%;
+  position: relative;
+  --bright: color-mix(in srgb, var(--metal), white 72%);
+  --shade: color-mix(in srgb, var(--metal), black 73%);
+  --polish: var(--shade), var(--metal) 9%, var(--bright) 12%, var(--metal) 15%,
+    var(--shade) 24%, var(--metal) 32%, white 36%, var(--metal) 38%, var(--shade) 50%;
+}
+
+.watch > div {
+  position: absolute;
+}
+
+.strap {
+  left: 29%;
+  width: 42%;
+  height: 32%;
+  background:
+    linear-gradient(0deg, #000c 36%, transparent 66%),
+    repeating-linear-gradient(38deg, #ffffff09, #0002 .34cqw, transparent .65cqw),
+    repeating-linear-gradient(-42deg, #0003, #fff1 .18cqw, transparent .6cqw),
+    linear-gradient(90deg, #0009, #fff2 4%, #0004 9%, transparent 15%, #ffffff18 26%, transparent 65%, #0005 90%, #fff1 96%, #0009),
+    var(--strap);
+  border-radius: 9% 9% 0 0;
+  box-shadow: inset 0 .3cqw .6cqw #fff4, 1cqw 2cqw 4cqw #0006;
+}
+
+.strap::after {
+  content: '';
+  position: absolute;
+  inset: 4% 6%;
+  border: .34cqw dashed #bba8889c;
+  border-radius: 5%;
+}
+
+.bottom {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.lug {
+  left: 24%;
+  width: 52%;
+  height: 18%;
+  margin-block: 19.5%;
+  background: linear-gradient(90deg,
+    var(--shade), var(--metal) 2%, white 4%, var(--metal) 6%, var(--shade) 11%,
+    #1a1612 12% 88%, var(--metal) 89%, var(--bright) 94%, var(--shade) 98%, var(--metal));
+  clip-path: polygon(3% 0, 11% 0, 14% 27%, 86% 27%, 89% 0, 97% 0, 100% 100%, 0 100%);
+}
+
+.lug.top {
+  top: 0;
+}
+
+.crown {
+  top: 46.5%;
+  left: 92%;
+  height: 7%;
+  width: 6%;
+  border-radius: 24%;
+  background:
+    repeating-linear-gradient(0deg, #0008, #fff6 .33cqw, #0007 .72cqw),
+    linear-gradient(var(--shade), var(--bright) 28%, var(--metal) 52%, var(--shade) 84%, var(--bright));
+  box-shadow: inset .9cqw 0 .5cqw #0009, inset -.4cqw 0 var(--metal), .7cqw 1cqw 1cqw #0007;
+}
+
+.case {
+  left: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 1.65%;
+  background: repeating-conic-gradient(from var(--light, 4deg), var(--polish));
+  box-shadow:
+    inset 0 0 .45cqw white, 0 0 0 .22cqw var(--shade),
+    var(--rim, .4cqw) 1cqw 0 var(--metal),
+    var(--rim, .4cqw) 1.45cqw .1cqw var(--shade),
+    2cqw 4cqw 5cqw #000a;
+}
+
+.bezel {
+  height: 100%;
+  padding: 4.6%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(closest-side, transparent, #fff2 .13cqw, #0001 .3cqw, transparent .55cqw),
+    repeating-conic-gradient(from calc(var(--light, 4deg) + 74deg), var(--polish));
+  box-shadow: inset 0 0 .5cqw #fff9, 0 0 0 .18cqw var(--shade);
+}
