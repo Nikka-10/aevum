@@ -1,4 +1,6 @@
 import { Component, inject, signal, HostListener } from '@angular/core';
+import { catchError,of,tap } from 'rxjs';
+import { apiError } from '../core/api-error';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { WatchService } from '../core/watch.service';
@@ -22,7 +24,7 @@ import { WatchCardComponent } from '../shared/watch-card';
 </section>
 <section class="collection container" id="featured">
   <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>Made to <em>endure.</em></h2></div><a class="text-link" routerLink="/collection">View all timepieces ↗</a></div>
-  <div class="cards">@for(watch of watches$|async;track watch.id){<app-watch-card [watch]="watch"/>}</div>
+  @if(error()){<p class="error">{{error()}}</p>}@else{<div class="cards">@for(watch of watches$|async;track watch.id){<app-watch-card [watch]="watch"/>}</div>}
 </section>
 <section class="atelier"><div class="container atelier-grid"><div class="atelier-art"><app-watch-face dial="#e8d8b6" metal="#b37a56" strap="#694332"/></div><div class="atelier-copy"><span class="eyebrow gold">THE ATELIER</span><h2>Every detail<br><em>has a purpose.</em></h2><p>From sunray dials to carefully finished cases, AEVUM is a study in the balance of form and function.</p><a class="button outline-button" routerLink="/atelier">Discover our approach ↗</a></div></div></section>`,styles:[`
 .hero{background:radial-gradient(ellipse at 58% 49%,#2f2e23 0,#171a16 34%,#111310 71%);color:#f4efe5;position:relative;overflow:hidden;min-height:650px}
@@ -37,6 +39,6 @@ import { WatchCardComponent } from '../shared/watch-card';
 @media(max-width:600px){.hero-grid{grid-template-columns:1fr;gap:24px;padding-top:56px;padding-bottom:38px}.hero-copy h1{font-size:76px}.hero-art{max-width:330px;margin:auto;width:83%}.hero-art app-watch-face{width:78%}.hero-art{transform:none!important}.hero-bottom{gap:20px;line-height:1.5}.collection{padding-top:56px;padding-bottom:45px}.atelier-grid{grid-template-columns:1fr}.atelier-copy{padding:0 0 45px}.atelier-art{min-height:280px}.atelier-art app-watch-face{width:150px}}
 `]})
 export class HomeComponent {
- readonly watches$=inject(WatchService).getWatches(); readonly scrollOffset=signal(0);
+ readonly error=signal(''); readonly watches$=inject(WatchService).getWatches().pipe(catchError(e=>{this.error.set(apiError(e));return of([])})); readonly scrollOffset=signal(0);
  @HostListener('window:scroll') onScroll(){this.scrollOffset.set(Math.min(window.scrollY*.055,36));}
 }

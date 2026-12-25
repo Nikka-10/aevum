@@ -5,8 +5,11 @@
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
       <a routerLink="/collection" routerLinkActive="active">Collection</a>
       <a routerLink="/atelier" routerLinkActive="active">Atelier</a>
+      <a routerLink="/compare" routerLinkActive="active">Compare</a>
     </nav>
-    <a class="saved" routerLink="/favorites" routerLinkActive="active" aria-label="Saved timepieces">♡ <span>Favorites</span> @if(wishlist.items().length){<small>{{wishlist.items().length}}</small>}</a>
+    <div class="nav-actions"><a class="saved" routerLink="/favorites" routerLinkActive="active" aria-label="Saved timepieces">♡ <span>Favorites</span> @if(wishlist.items().length){<small>{{wishlist.items().length}}</small>}</a>
+    @if(auth.user()){<a routerLink="/account" routerLinkActive="active" class="account-link">Account</a>@if(auth.user()?.role==='admin'){<a routerLink="/admin" routerLinkActive="active" class="account-link">Admin</a>}}@else{<a routerLink="/login" routerLinkActive="active" class="account-link">Sign in</a>}
+    </div>
   </div>
 </header>
 <main><router-outlet/></main>
