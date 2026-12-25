@@ -52,7 +52,7 @@ export class WatchHeroComponent implements AfterViewInit, OnDestroy {
     this.travel = this.host.offsetHeight - stage.offsetHeight;
     const diameter = this.model().nativeElement.offsetWidth * .86;
     const target = Math.min(stage.offsetHeight * 1.28, stage.offsetWidth * 1.32);
-    this.zoom = target / diameter;
+    this.zoom = (target * 0.7) / diameter;
     this.profileScale = Math.min(stage.offsetWidth * .82, stage.offsetHeight * .41) / diameter;
     this.previous = -1;
     this.schedule();
