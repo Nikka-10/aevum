@@ -37,5 +37,41 @@ export const watches = [
     movement: 'Automatic', caseMaterial: 'White-gold finish', diameter: 37, reserve: 72, water: 50,
     dial: '#5e476e', metal: '#d5cfbf', strap: '#392838', photoPosition: 'custom',
     description: 'A violet dial catches the light inside a 37 mm white-gold finished case paired with a plum strap.'
+  },
+  {
+    id: 'mariner', name: 'Mariner', series: 'Voyager collection', price: 3450,
+    movement: 'Automatic', caseMaterial: 'Brushed titanium', diameter: 42, reserve: 72, water: 200,
+    dial: '#006c71', metal: '#abb5bd', strap: '#133a40', photoPosition: 'custom',
+    description: 'A deep teal dial with brushed titanium edges and a sea-green strap. Rated to 200 metres.'
+  },
+  {
+    id: 'aube', name: 'Aube', series: 'Atelier collection', price: 3100,
+    movement: 'Automatic', caseMaterial: 'Rose-gold finish', diameter: 36, reserve: 72, water: 50,
+    dial: '#cf998e', metal: '#ce8968', strap: '#986459', photoPosition: 'custom',
+    description: 'A dusty pink sunray dial and a muted terracotta strap frame a slim ring of rose gold.'
+  },
+  {
+    id: 'dune', name: 'Dune', series: 'Heritage collection', price: 2550,
+    movement: 'Automatic', caseMaterial: 'Bronze', diameter: 39, reserve: 72, water: 100,
+    dial: '#86603b', metal: '#ae784b', strap: '#c79b65', photoPosition: 'custom',
+    description: 'A bronze case pairs a tobacco dial with a lighter sand-colored strap.'
+  },
+  {
+    id: 'polaris', name: 'Polaris', series: 'Voyager collection', price: 3750,
+    movement: 'Automatic', caseMaterial: 'Stainless steel', diameter: 41, reserve: 72, water: 150,
+    dial: '#28378b', metal: '#c0c9d4', strap: '#222553', photoPosition: 'custom',
+    description: 'A cobalt dial, polished steel case and midnight strap take their colors from the northern sky.'
+  },
+  {
+    id: 'laurel', name: 'Laurel', series: 'Heritage collection', price: 2790,
+    movement: 'Automatic', caseMaterial: 'Yellow-gold finish', diameter: 38, reserve: 72, water: 50,
+    dial: '#71804a', metal: '#ceaa5d', strap: '#354327', photoPosition: 'custom',
+    description: 'Olive green and warm gold meet in a compact case with a dark moss strap.'
+  },
+  {
+    id: 'opal', name: 'Opal', series: 'Atelier collection', price: 3300,
+    movement: 'Automatic', caseMaterial: 'White-gold finish', diameter: 37, reserve: 72, water: 50,
+    dial: '#d6d5cf', metal: '#cccbd2', strap: '#637180', photoPosition: 'custom',
+    description: 'A pearl-grey dial catches the light above a slate strap and a slender white-gold bezel.'
   }
 ];
