@@ -1,6 +1,6 @@
 :host {
   display: block;
-  height: 320svh;
+  height: 210svh;
   background: #0b0f0d;
   --shift: min(4vw, 54px);
 }
@@ -202,7 +202,7 @@ button {
 }
 
 @media (orientation: portrait) {
-  :host { height: 265svh; }
+  :host { height: 182.5svh; }
   .art {
     width: min(69vw, var(--space) * .35);
     --shift: 0px;
