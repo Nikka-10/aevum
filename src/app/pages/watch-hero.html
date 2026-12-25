@@ -1,0 +1,28 @@
+<section class="stage" #stage aria-label="Nocturne watch">
+  <div class="frame container">
+    <div class="art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="orbit"></div>
+      <app-watch-face #model [live]="true" dial="#10221e" />
+    </div>
+    <div class="opening">
+      <div class="copy">
+        <span class="eyebrow gold">Mechanical timepieces</span>
+        <h1>Time, <br><em>refined.</em></h1>
+        <p>Mechanical precision. Enduring character. Discover the art of keeping time.</p>
+        <a class="button gold-button" routerLink="/collection">Explore collection</a>
+      </div>
+      <aside>
+        <h2>Nocturne</h2>
+        <dl>
+          <div><dt>Movement</dt><dd>Automatic</dd></div>
+          <div><dt>Power reserve</dt><dd>72 hours</dd></div>
+          <div><dt>Case</dt><dd>41 mm</dd></div>
+        </dl>
+        <a routerLink="/collection/nocturne">Discover Nocturne</a>
+      </aside>
+      <button type="button" (click)="explore()">Scroll to explore</button>
+    </div>
+  </div>
+  <a class="finish" routerLink="/collection/nocturne">Discover Nocturne</a>
+</section>

@@ -1,0 +1,225 @@
+:host {
+  display: block;
+  height: 210svh;
+  background: #0b0f0d;
+  --shift: min(4vw, 54px);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 56% 44%, #29322a, #121914 48%, #0b0f0d 85%);
+  color: var(--ivory);
+  --space: calc(100svh - var(--header));
+  --center: 0;
+  --intro: 1;
+  --finish: 0;
+}
+
+.frame {
+  position: relative;
+  height: var(--space);
+}
+
+.art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(30vw, 47svh, 405px);
+  transform: translate(-50%, -50%)
+    translateX(calc((1 - var(--center)) * var(--shift)))
+    translateY(calc(var(--center) * var(--header) / 2 + var(--rise, 0px)));
+}
+
+.halo, .orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.halo {
+  width: 185%;
+  scale: calc(1 + .35 * var(--glow, 0));
+  background: radial-gradient(closest-side, #ffe3aa 16%, #d6ae64a1 30%, #ab844334 53%, transparent);
+  opacity: calc(.22 + var(--glow, 0) * .78);
+}
+
+.orbit {
+  width: 144%;
+  border: 1px solid #dabb7e33;
+  opacity: var(--intro);
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+  }
+  &::before {
+    inset: 6%;
+    border: 1px solid #dabb7e26;
+  }
+  &::after {
+    inset: -1%;
+    background: repeating-conic-gradient(#e8cd9377 0deg .26deg, transparent .26deg 3deg);
+    mask: radial-gradient(closest-side, transparent 98%, black 98.3%);
+  }
+}
+
+app-watch-face {
+  transform: scale(var(--scale, 1)) perspective(1600px)
+    rotateZ(var(--roll, 0deg)) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+}
+
+.opening {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: var(--intro);
+  visibility: var(--show-intro, visible);
+  transform: translateY(calc(-44px * (1 - var(--intro))));
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  border-top: 1px solid;
+  margin: 0 14px 3px 0;
+}
+
+h1 {
+  font-size: min(8.55vw, 14svh, 122px);
+  line-height: .86;
+  margin: 30px 0 24px;
+  letter-spacing: -.055em;
+}
+
+em {
+  color: #ddbe86;
+}
+
+p {
+  max-width: min(285px, 29vw);
+  color: #c3c1b7;
+  line-height: 1.8;
+  font-size: 15px;
+  margin: 0 0 32px;
+}
+
+aside {
+  width: 16%;
+}
+
+h2 {
+  font-size: clamp(28px, 3vw, 46px);
+}
+
+dl {
+  border-block: 1px solid #d9c49635;
+  padding: 25px 0;
+  margin: 20px 0;
+  display: grid;
+  gap: 22px;
+}
+
+dt, button {
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #cbbb9d;
+}
+
+dd {
+  font: 21px var(--display);
+  margin: 5px 0 0;
+}
+
+aside a, .finish {
+  color: #ddbe86;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  &:hover { text-decoration: underline; }
+}
+
+button, .finish {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+button {
+  bottom: 0;
+  padding: 12px 0 0;
+  background: none;
+  border: none;
+  &::after {
+    content: '';
+    display: block;
+    margin: 12px auto 0;
+    width: 1px;
+    height: 4svh;
+    background: #d6bd8b;
+  }
+}
+
+.finish {
+  bottom: 7%;
+  opacity: var(--finish);
+  visibility: var(--show-finish, hidden);
+  font-size: 16px;
+}
+
+@media (max-width: 1000px) {
+  aside { width: 18%; }
+  aside a { font-size: 12px; gap: 6px; }
+  p { font-size: 14px; }
+  .eyebrow::before { display: none; }
+}
+
+@media (orientation: portrait) {
+  :host { height: 182.5svh; }
+  .art {
+    width: min(69vw, var(--space) * .35);
+    --shift: 0px;
+  }
+  .opening {
+    justify-content: center;
+  }
+  .copy {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+  aside, p, br { display: none; }
+  h1 {
+    font-size: min(14vw, var(--space) * .1);
+    margin: 14px 0 0;
+  }
+  .button { margin-top: min(116vw, var(--space) * .59); min-height: 44px; }
+  .finish { white-space: nowrap; bottom: 11%; }
+  button::after { height: 2.5svh; margin-top: 8px; }
+}
+
+@media (max-height: 620px) {
+  p, dl, .eyebrow { display: none; }
+  h1 { margin: 0 0 22px; }
+  h2 { margin-bottom: 12px; }
+  aside { width: 21%; }
+  .button { padding: 0 12px; min-height: 38px; gap: 12px; }
+  .art { max-width: calc(var(--space) * .54); }
+  .orbit { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { height: auto; }
+  .stage { position: relative; height: var(--space); }
+  button { display: none; }
+}

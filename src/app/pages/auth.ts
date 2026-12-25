@@ -16,7 +16,7 @@ import { finalize } from 'rxjs';
  <label>Password<input formControlName="password" type="password" [attr.autocomplete]="registering?'new-password':'current-password'" placeholder="At least 8 characters"></label>
  @if(form.controls.password.touched&&form.controls.password.invalid){<small class="error">Password must be 8–128 characters.</small>}
  @if(error()){<p class="error" role="alert">{{error()}}</p>}
- <button class="button dark-button" type="submit" [disabled]="busy()">{{busy()?'Please wait…':registering?'Create account':'Sign in'}} ↗</button>
+ <button class="button dark-button" type="submit" [disabled]="busy()">{{busy()?'Please wait…':registering?'Create account':'Sign in'}}</button>
  </form>
  <p class="auth-switch">{{registering?'Already have an account?':'New to AEVUM?'}} <a class="text-link" [routerLink]="registering?'/login':'/register'" [queryParamsHandling]="'preserve'">{{registering?'Sign in':'Create an account'}}</a></p></div>
 </section>`,styles:[`

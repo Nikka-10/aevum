@@ -55,7 +55,7 @@ const listWatches=()=>db.prepare('SELECT data FROM watches WHERE active=1 ORDER 
 function validateWatch(body){
  if(!body||!text(body.name,80)||!text(body.series,80)||!text(body.movement,80)||!text(body.caseMaterial,80)||!text(body.description,1500)
  ||!validNumber(body.price,1,1000000)||!validNumber(body.diameter,20,70)||!validNumber(body.reserve,1,1000)||!validNumber(body.water,0,3000)
- ||![body.dial,body.metal,body.strap].every(hex)||!['left','center','right'].includes(body.photoPosition))return null;
+ ||![body.dial,body.metal,body.strap].every(hex)||!['left','center','right','custom'].includes(body.photoPosition))return null;
  const {name,series,price,movement,caseMaterial,diameter,reserve,water,dial,metal,strap,description,photoPosition}=body;
  return {name:name.trim(),series:series.trim(),price,movement:movement.trim(),caseMaterial:caseMaterial.trim(),diameter,reserve,water,dial,metal,strap,description:description.trim(),photoPosition};
 }
