@@ -1,7 +1,8 @@
 :host {
   display: block;
   height: 320svh;
-  --header: 81px;
+  background: #0b0f0d;
+  --shift: min(4vw, 54px);
 }
 
 .stage {
@@ -11,6 +12,7 @@
   overflow: hidden;
   background: radial-gradient(ellipse at 56% 44%, #29322a, #121914 48%, #0b0f0d 85%);
   color: var(--ivory);
+  --space: calc(100svh - var(--header));
   --center: 0;
   --intro: 1;
   --finish: 0;
@@ -18,7 +20,7 @@
 
 .frame {
   position: relative;
-  height: calc(100% - var(--header));
+  height: var(--space);
 }
 
 .art {
@@ -27,7 +29,7 @@
   left: 50%;
   width: min(30vw, 47svh, 405px);
   transform: translate(-50%, -50%)
-    translateX(calc((1 - var(--center)) * min(4vw, 54px)))
+    translateX(calc((1 - var(--center)) * var(--shift)))
     translateY(calc(var(--center) * var(--header) / 2 + var(--rise, 0px)));
 }
 
@@ -36,14 +38,15 @@
   top: 50%;
   left: 50%;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   border-radius: 50%;
 }
 
 .halo {
   width: 185%;
+  scale: calc(1 + .35 * var(--glow, 0));
   background: radial-gradient(closest-side, #ffe3aa 16%, #d6ae64a1 30%, #ab844334 53%, transparent);
-  opacity: calc(.17 + var(--glow, 0) * .83);
+  opacity: calc(.22 + var(--glow, 0) * .78);
 }
 
 .orbit {
@@ -110,7 +113,6 @@ p {
 }
 
 i {
-  display: inline-block;
   width: 9px;
   height: 9px;
   border-top: 1px solid;
@@ -190,4 +192,51 @@ button {
   opacity: var(--finish);
   visibility: var(--show-finish, hidden);
   font-size: 16px;
+}
+
+@media (max-width: 1000px) {
+  aside { width: 18%; }
+  aside a { font-size: 12px; gap: 6px; }
+  p { font-size: 14px; }
+  .eyebrow::before { display: none; }
+}
+
+@media (orientation: portrait) {
+  :host { height: 265svh; }
+  .art {
+    width: min(69vw, var(--space) * .35);
+    --shift: 0px;
+  }
+  .opening {
+    justify-content: center;
+  }
+  .copy {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+  }
+  aside, p, br { display: none; }
+  h1 {
+    font-size: min(14vw, var(--space) * .1);
+    margin: 14px 0 0;
+  }
+  .button { margin-top: min(116vw, var(--space) * .59); min-height: 44px; }
+  .finish { white-space: nowrap; bottom: 11%; }
+  button::after { height: 2.5svh; margin-top: 8px; }
+}
+
+@media (max-height: 620px) {
+  p, dl, .eyebrow { display: none; }
+  h1 { margin: 0 0 22px; }
+  h2 { margin-bottom: 12px; }
+  aside { width: 21%; }
+  .button { padding: 0 12px; min-height: 38px; gap: 12px; }
+  .art { max-width: calc(var(--space) * .54); }
+  .orbit { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { height: auto; }
+  .stage { position: relative; height: var(--space); }
+  button { display: none; }
 }

@@ -22,6 +22,7 @@ export class WatchHeroComponent implements AfterViewInit, OnDestroy {
   private frame = 0;
   private travel = 0;
   private zoom = 1;
+  private profileScale = 1;
   private previous = -1;
 
   ngAfterViewInit() {
@@ -46,10 +47,13 @@ export class WatchHeroComponent implements AfterViewInit, OnDestroy {
 
   private measure() {
     const stage = this.stage().nativeElement;
+    const header = this.host.getBoundingClientRect().top + window.scrollY;
+    stage.style.setProperty('--header', header + 'px');
     this.travel = this.host.offsetHeight - stage.offsetHeight;
     const diameter = this.model().nativeElement.offsetWidth * .86;
     const target = Math.min(stage.offsetHeight * 1.28, stage.offsetWidth * 1.32);
     this.zoom = target / diameter;
+    this.profileScale = Math.min(stage.offsetWidth * .82, stage.offsetHeight * .41) / diameter;
     this.previous = -1;
     this.schedule();
   }
@@ -78,7 +82,7 @@ export class WatchHeroComponent implements AfterViewInit, OnDestroy {
     style.setProperty('--center', String(center));
     style.setProperty('--glow', String(light + .38 * pull));
     style.setProperty('--finish', String(ease(.83, .96, progress)));
-    style.setProperty('--scale', String(1 + (this.zoom - 1) * close));
+    style.setProperty('--scale', String(1 + (this.zoom - 1) * close + (this.profileScale - 1) * pull));
     style.setProperty('--rise', (5 * close - 3 * pull) + 'svh');
     style.setProperty('--pitch', (9 * close - 7 * pull) + 'deg');
     style.setProperty('--yaw', (-13 * close - 29 * pull) + 'deg');
