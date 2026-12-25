@@ -51,9 +51,10 @@ export class WatchHeroComponent implements AfterViewInit, OnDestroy {
     stage.style.setProperty('--header', header + 'px');
     this.travel = this.host.offsetHeight - stage.offsetHeight;
     const diameter = this.model().nativeElement.offsetWidth * .86;
-    const target = Math.min(stage.offsetHeight * 1.28, stage.offsetWidth * 1.32);
-    this.zoom = (target * 0.7) / diameter;
-    this.profileScale = Math.min(stage.offsetWidth * .82, stage.offsetHeight * .41) / diameter;
+    // Leave space for both straps and the tilt at the closest point.
+    const peakDiameter = Math.min(stage.offsetHeight * .538, stage.offsetWidth * .554);
+    this.zoom = Math.max(1, peakDiameter / diameter);
+    this.profileScale = Math.min(this.zoom * .85, stage.offsetHeight * .41 / diameter);
     this.previous = -1;
     this.schedule();
   }
@@ -83,7 +84,7 @@ export class WatchHeroComponent implements AfterViewInit, OnDestroy {
     style.setProperty('--glow', String(light + .38 * pull));
     style.setProperty('--finish', String(ease(.83, .96, progress)));
     style.setProperty('--scale', String(1 + (this.zoom - 1) * close + (this.profileScale - 1) * pull));
-    style.setProperty('--rise', (5 * close - 3 * pull) + 'svh');
+    style.setProperty('--rise', (-3 * pull) + 'svh');
     style.setProperty('--pitch', (9 * close - 7 * pull) + 'deg');
     style.setProperty('--yaw', (-13 * close - 29 * pull) + 'deg');
     style.setProperty('--roll', (-9 * push + 21 * pull) + 'deg');
