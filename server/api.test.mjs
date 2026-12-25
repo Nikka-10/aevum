@@ -18,7 +18,7 @@ test('Registration, JWT access, catalog CRUD and reservation workflow',async(t)=
   const response=await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
   return {status:response.status,data:response.status===204?null:await response.json()};
  }
- const list=await request('/watches');assert.equal(list.status,200);assert.equal(list.data.length,3);
+ const list=await request('/watches');assert.equal(list.status,200);assert.equal(list.data.length,9);
  assert.equal((await request('/auth/register','POST',{name:'X',email:'invalid',password:'short'})).status,400);
  const registered=await request('/auth/register','POST',{name:'Customer',email:'customer@test.example',password:'ExampleCustomer123!',role:'admin'});assert.equal(registered.status,201);assert.equal(registered.data.user.role,'customer');const customer=registered.data.token;
  assert.equal((await request('/auth/register','POST',{name:'Again',email:'customer@test.example',password:'ExampleCustomer123!'})).status,409);
