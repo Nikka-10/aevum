@@ -49,14 +49,23 @@
   box-shadow: .3cqw .5cqw .65cqw #000c;
 }
 
-.marker:nth-child(3n) i {
+.quarter i {
   width: 3.1%;
 }
 
-.marker:nth-child(3) i {
+.double i {
   width: 2%;
   transform: translateX(-90%);
-  box-shadow: 2.4cqw 0 var(--metal);
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -.26cqw 0;
+    transform: translateX(180%);
+    background: inherit;
+    border: inherit;
+    box-shadow: inherit;
+  }
 }
 
 .brand, .calibre {

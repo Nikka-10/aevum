@@ -7,7 +7,8 @@ import { Component, Input, OnDestroy, OnInit, signal } from '@angular/core';
     <div class="finish"></div>
     <div class="track"></div>
     @for (index of indices; track index) {
-      <div class="marker" [style.rotate]="index * 30 + 'deg'">
+      <div class="marker" [class.double]="index === 0" [class.quarter]="index % 3 === 0"
+           [style.rotate]="index * 30 + 'deg'">
         <span>{{ index === 0 ? '60' : index === 1 ? '05' : index * 5 }}</span>
         <i></i>
       </div>
