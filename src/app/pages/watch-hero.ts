@@ -71,8 +71,8 @@ export class WatchHeroComponent implements AfterViewInit, OnDestroy {
     this.previous = progress;
 
     const center = ease(0, .26, progress);
-    const push = ease(.15, .49, progress);
-    const pull = ease(.56, .92, progress);
+    const push = ease(.18, .50, progress);
+    const pull = ease(.52, .84, progress);
     const close = push - pull;
     const wind = ease(.03, .93, progress);
     const light = ease(0, .33, progress) - ease(.34, .62, progress);
